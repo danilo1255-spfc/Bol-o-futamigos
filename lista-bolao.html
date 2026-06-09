@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Lista Bolão FutAmigos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#FFD700;--green:#00C851;--dark:#050e18;--dark2:#0a1628;--red:#ff4444;--gray:#8899aa;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--dark);color:#fff;font-family:'Barlow',sans-serif;padding:16px;max-width:500px;margin:0 auto;}
+
+h1{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);letter-spacing:2px;text-align:center;margin-bottom:4px;}
+.subtitle{text-align:center;color:var(--gray);font-size:13px;margin-bottom:20px;letter-spacing:1px;}
+
+/* RESUMO TOPO */
+.resumo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;}
+.card{background:#0a1628;border:1px solid rgba(255,215,0,.2);border-radius:12px;padding:14px;text-align:center;}
+.card-n{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--gold);}
+.card-l{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+
+/* PREMIAÇÃO */
+.premios-box{
+  background:#0a1628;border:1px solid rgba(255,215,0,.25);border-radius:14px;
+  padding:16px;margin-bottom:20px;
+}
+.premios-title{
+  font-size:12px;color:var(--gold);font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
+.premios-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.premio-item{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;
+}
+.premio-icon{font-size:22px;min-width:28px;text-align:center;}
+.premio-val{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);line-height:1;}
+.premio-label{font-size:11px;color:var(--gray);margin-top:2px;}
+.premio-pct{font-size:10px;color:rgba(255,215,0,.5);}
+.premios-nota{font-size:11px;color:var(--gray);text-align:center;margin-top:10px;font-style:italic;}
+
+/* FORM ADICIONAR */
+.add-box{background:#0a1628;border:1px solid rgba(255,215,0,.2);border-radius:12px;padding:16px;margin-bottom:20px;}
+.add-box h3{font-size:13px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;}
+.row{display:flex;gap:8px;margin-bottom:10px;}
+input[type=text],input[type=tel]{
+  flex:1;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;padding:12px;color:#fff;font-family:'Barlow',sans-serif;font-size:14px;outline:none;
+}
+input[type=text]:focus,input[type=tel]:focus{border-color:var(--gold);}
+input::placeholder{color:rgba(255,255,255,.3);}
+.btn-add{
+  background:linear-gradient(135deg,#c9a227,var(--gold));border:none;border-radius:8px;
+  padding:12px 20px;color:#000;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;
+}
+.btn-add:active{opacity:.8;}
+
+/* LISTA */
+.list-header{
+  display:grid;grid-template-columns:32px 1fr 70px 70px;gap:8px;
+  padding:8px 10px;font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px;
+  border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:6px;
+}
+.item{
+  display:grid;grid-template-columns:32px 1fr 70px 70px;gap:8px;align-items:center;
+  padding:11px 10px;background:#0a1628;border:1px solid rgba(255,255,255,.06);
+  border-radius:8px;margin-bottom:6px;
+}
+.item-n{font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--gray);text-align:center;}
+.item-name{font-weight:600;font-size:14px;}
+.item-phone{font-size:11px;color:var(--gray);}
+.badge{border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;text-align:center;white-space:nowrap;cursor:pointer;}
+.pago{background:rgba(0,200,81,.15);color:var(--green);border:1px solid rgba(0,200,81,.3);}
+.pendente{background:rgba(255,68,68,.1);color:var(--red);border:1px solid rgba(255,68,68,.3);}
+.item-del{background:none;border:none;color:rgba(255,68,68,.5);cursor:pointer;font-size:16px;padding:0 4px;}
+.item-del:hover{color:var(--red);}
+
+/* AÇÕES */
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
+.btn-sec{
+  flex:1;min-width:120px;background:#0a1628;border:1px solid rgba(255,215,0,.2);
+  color:var(--gold);border-radius:10px;padding:11px;font-weight:700;font-size:13px;
+  cursor:pointer;text-align:center;
+}
+.btn-sec:active{opacity:.7;}
+
+/* WHATSAPP */
+.whats-box{background:#0d1f0d;border:1px solid rgba(0,200,81,.25);border-radius:12px;padding:16px;display:none;}
+.whats-box.show{display:block;}
+.whats-text{white-space:pre-wrap;font-size:13px;line-height:1.7;color:#e0ffe0;font-family:monospace;background:rgba(0,0,0,.3);border-radius:8px;padding:12px;margin:10px 0;}
+.btn-copy{width:100%;background:var(--green);border:none;border-radius:8px;padding:12px;color:#000;font-weight:700;font-size:14px;cursor:pointer;}
+
+/* EMPTY */
+.empty{text-align:center;padding:30px;color:var(--gray);}
+.empty-icon{font-size:36px;margin-bottom:8px;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:#1a2a3a;border:1px solid var(--gold);color:var(--gold);
+  padding:12px 24px;border-radius:30px;font-size:13px;font-weight:700;
+  z-index:999;transition:.3s;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.ok{border-color:var(--green);color:var(--green);}
+.toast.err{border-color:var(--red);color:var(--red);}
+</style>
+</head>
+<body>
+
+<h1>🏆 BOLÃO FUTAMIGOS</h1>
+<div class="subtitle">Copa do Mundo 2026 · Controle de Participantes</div>
+
+<!-- RESUMO -->
+<div class="resumo">
+  <div class="card"><div class="card-n" id="tot">0</div><div class="card-l">Total</div></div>
+  <div class="card"><div class="card-n" id="pagos">0</div><div class="card-l">Pagos</div></div>
+  <div class="card"><div class="card-n" id="arrec">R$0</div><div class="card-l">Arrecad.</div></div>
+</div>
+
+<!-- PREMIAÇÃO AUTOMÁTICA -->
+<div class="premios-box">
+  <div class="premios-title">🏅 Premiação estimada</div>
+  <div class="premios-grid">
+    <div class="premio-item">
+      <div class="premio-icon">🥇</div>
+      <div>
+        <div class="premio-val" id="p-1">R$0</div>
+        <div class="premio-label">Campeão</div>
+        <div class="premio-pct">50% do saldo</div>
+      </div>
+    </div>
+    <div class="premio-item">
+      <div class="premio-icon">🥈</div>
+      <div>
+        <div class="premio-val" id="p-2">R$0</div>
+        <div class="premio-label">Vice</div>
+        <div class="premio-pct">20% do saldo</div>
+      </div>
+    </div>
+    <div class="premio-item">
+      <div class="premio-icon">🥉</div>
+      <div>
+        <div class="premio-val" id="p-3">R$0</div>
+        <div class="premio-label">Terceiro</div>
+        <div class="premio-pct">10% do saldo</div>
+      </div>
+    </div>
+    <div class="premio-item">
+      <div class="premio-icon">👑</div>
+      <div>
+        <div class="premio-val" id="p-4">R$0</div>
+        <div class="premio-label">Rei Fase Grupos</div>
+        <div class="premio-pct">10% do saldo</div>
+      </div>
+    </div>
+    <div class="premio-item" style="grid-column:1/-1;">
+      <div class="premio-icon">🎯</div>
+      <div>
+        <div class="premio-val" id="p-5">R$0</div>
+        <div class="premio-label">Chute Campeão</div>
+        <div class="premio-pct">10% do saldo · Acertar o campeão da Copa</div>
+      </div>
+    </div>
+  </div>
+  <div class="premios-nota" id="premios-nota">Baseado em 0 pagantes · Saldo após 10% taxa: R$0</div>
+</div>
+
+<!-- FORM -->
+<div class="add-box">
+  <h3>➕ Adicionar Participante</h3>
+  <div class="row">
+    <input type="text" id="inp-name" placeholder="Nome" autocomplete="off">
+    <input type="tel" id="inp-phone" placeholder="Telefone" style="max-width:150px;">
+  </div>
+  <div class="row">
+    <label style="display:flex;align-items:center;gap:8px;color:#ccc;font-size:14px;cursor:pointer;">
+      <input type="checkbox" id="inp-paid" style="width:18px;height:18px;accent-color:var(--green);"> Já pagou
+    </label>
+    <button class="btn-add" onclick="addPlayer()">✅ Adicionar</button>
+  </div>
+</div>
+
+<!-- AÇÕES -->
+<div class="actions">
+  <button class="btn-sec" onclick="gerarWhats()">📱 Gerar para WhatsApp</button>
+  <button class="btn-sec" onclick="limparTudo()">🗑️ Limpar tudo</button>
+</div>
+
+<!-- LISTA -->
+<div class="list-header">
+  <span style="text-align:center;">#</span>
+  <span>Participante</span>
+  <span style="text-align:center;">Status</span>
+  <span style="text-align:center;">Ação</span>
+</div>
+<div id="lista"></div>
+
+<!-- WHATSAPP -->
+<div class="whats-box" id="whats-box">
+  <div style="font-size:12px;color:var(--green);font-weight:700;letter-spacing:1px;text-transform:uppercase;">📱 Mensagem pronta para copiar</div>
+  <div class="whats-text" id="whats-text"></div>
+  <button class="btn-copy" onclick="copiarWhats()">📋 Copiar mensagem</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LS = 'futamigos_lista';
+const ENTRY = 50;       // valor da inscrição
+const TAX   = 0.10;     // taxa do organizador
+
+// distribuição dos prêmios (deve somar 1.0)
+const DIST = [
+  { id:'p-1', pct:0.50, label:'🥇 Campeão'          },
+  { id:'p-2', pct:0.20, label:'🥈 Vice'              },
+  { id:'p-3', pct:0.10, label:'🥉 Terceiro'          },
+  { id:'p-4', pct:0.10, label:'👑 Rei Fase de Grupos'},
+  { id:'p-5', pct:0.10, label:'🎯 Chute Campeão'     },
+];
+
+function fmt(n){ return 'R$'+Math.floor(n).toLocaleString('pt-BR'); }
+
+function load(){ try{ return JSON.parse(localStorage.getItem(LS)||'[]'); }catch{ return []; } }
+function save(d){ localStorage.setItem(LS,JSON.stringify(d)); }
+
+function addPlayer(){
+  const name = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  const paid = document.getElementById('inp-paid').checked;
+  if(!name){ toast('Digite o nome','err'); return; }
+  const d = load();
+  d.push({id:Date.now().toString(), name, phone, paid, ts:new Date().toLocaleString('pt-BR')});
+  save(d);
+  document.getElementById('inp-name').value='';
+  document.getElementById('inp-phone').value='';
+  document.getElementById('inp-paid').checked=false;
+  render();
+  toast(name+' adicionado!','ok');
+  document.getElementById('inp-name').focus();
+}
+
+function togglePaid(id){
+  const d = load();
+  const p = d.find(x=>x.id===id);
+  if(p){ p.paid=!p.paid; save(d); render(); toast(p.paid?'✅ '+p.name+' confirmado como pago':'⏳ Marcado como pendente','ok'); }
+}
+
+function delPlayer(id){
+  const d = load();
+  const p = d.find(x=>x.id===id);
+  if(!p) return;
+  if(!confirm('Remover '+p.name+'?')) return;
+  save(d.filter(x=>x.id!==id)); render(); toast('Removido','ok');
+}
+
+function render(){
+  const d = load();
+  const nPagos = d.filter(p=>p.paid).length;
+  const arrec  = nPagos * ENTRY;
+  const saldo  = arrec * (1 - TAX);
+
+  // topo
+  document.getElementById('tot').textContent   = d.length;
+  document.getElementById('pagos').textContent = nPagos;
+  document.getElementById('arrec').textContent = fmt(arrec);
+
+  // premiação
+  DIST.forEach(pr => {
+    document.getElementById(pr.id).textContent = fmt(saldo * pr.pct);
+  });
+  document.getElementById('premios-nota').textContent =
+    `Baseado em ${nPagos} pagante${nPagos!==1?'s':''} · Saldo após ${TAX*100}% taxa: ${fmt(saldo)}`;
+
+  // lista
+  const el = document.getElementById('lista');
+  if(!d.length){
+    el.innerHTML=`<div class="empty"><div class="empty-icon">👥</div><p>Nenhum participante ainda</p></div>`;
+    return;
+  }
+  el.innerHTML = d.map((p,i)=>`
+    <div class="item">
+      <div class="item-n">${i+1}</div>
+      <div>
+        <div class="item-name">${p.name}</div>
+        ${p.phone?`<div class="item-phone">${p.phone}</div>`:''}
+      </div>
+      <div style="text-align:center;">
+        <span class="badge ${p.paid?'pago':'pendente'}" onclick="togglePaid('${p.id}')">
+          ${p.paid?'✓ Pago':'⏳ Pend.'}
+        </span>
+      </div>
+      <div style="text-align:center;">
+        <button class="item-del" onclick="delPlayer('${p.id}')">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+function gerarWhats(){
+  const d = load();
+  const pagos = d.filter(p=>p.paid);
+  const pend  = d.filter(p=>!p.paid);
+  const arrec = pagos.length * ENTRY;
+  const saldo = arrec * (1 - TAX);
+
+  let msg  = '🏆 *BOLÃO FUTAMIGOS – Copa 2026* 🏆\n';
+  msg += '━━━━━━━━━━━━━━━━━━━━\n\n';
+  msg += `👥 *Participantes: ${d.length}*\n`;
+  msg += `✅ *Pagos: ${pagos.length}*\n`;
+  msg += `💰 *Arrecadado: ${fmt(arrec)}*\n\n`;
+
+  msg += '🏅 *Premiação estimada:*\n';
+  DIST.forEach(pr => {
+    msg += `${pr.label}: *${fmt(saldo * pr.pct)}*\n`;
+  });
+
+  msg += '\n━━━━━━━━━━━━━━━━━━━━\n';
+
+  if(pagos.length){
+    msg += `\n✅ *Confirmados (${pagos.length}):*\n`;
+    pagos.forEach((p,i) => msg += `${i+1}. ${p.name}${p.phone?' – '+p.phone:''}\n`);
+  }
+  if(pend.length){
+    msg += `\n⏳ *Aguardando pagamento (${pend.length}):*\n`;
+    pend.forEach((p,i) => msg += `${i+1}. ${p.name}${p.phone?' – '+p.phone:''}\n`);
+  }
+
+  msg += '\n━━━━━━━━━━━━━━━━━━━━\n';
+  msg += '🎮 *App Entre Amigos* → código: *3943945*\n';
+  msg += '💲 *Inscrição: R$50* via Pix\n';
+  msg += '⚽ _Vamos que vamos!_';
+
+  document.getElementById('whats-text').textContent = msg;
+  document.getElementById('whats-box').classList.add('show');
+  document.getElementById('whats-box').scrollIntoView({behavior:'smooth'});
+}
+
+function copiarWhats(){
+  const txt = document.getElementById('whats-text').textContent;
+  navigator.clipboard.writeText(txt)
+    .then(()=>toast('Mensagem copiada! Cole no WhatsApp 📱','ok'))
+    .catch(()=>{
+      const el=document.getElementById('whats-text');
+      const r=document.createRange(); r.selectNode(el);
+      window.getSelection().removeAllRanges(); window.getSelection().addRange(r);
+      document.execCommand('copy'); toast('Mensagem copiada!','ok');
+    });
+}
+
+function limparTudo(){
+  if(!confirm('Apagar TODOS os participantes?')) return;
+  save([]); render();
+  document.getElementById('whats-box').classList.remove('show');
+  toast('Lista limpa','ok');
+}
+
+let tt;
+function toast(msg,type='ok'){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.className='toast '+type; el.classList.add('show');
+  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('show'),3000);
+}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && document.activeElement.id!=='inp-paid') addPlayer();
+});
+
+window.addEventListener('load', () => {
+  // Se ainda não há dados salvos, carrega os participantes iniciais
+  if(!localStorage.getItem(LS)){
+    const iniciais = [
+      'Tiaguim','Vitor','Zanela','Edu','Felipe Mendonça',
+      'André','Cava','Felipe Araújo','Biasi','Bernardo',
+      'João Victor','Rodrigo','Danilo'
+    ];
+    const base = iniciais.map((name,i) => ({
+      id: (1000+i).toString(),
+      name, phone:'', paid:true,
+      ts: new Date().toLocaleString('pt-BR')
+    }));
+    save(base);
+  }
+  render();
+});
+</script>
+</body>
+</html>
